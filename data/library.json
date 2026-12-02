@@ -307,6 +307,14 @@
       "type": "doc",
       "tags": ["Browser_API", "localStorage", "sessionStorage", "JSON", "웹_스토리지"],
       "path": "../content/web-fundamentals/DOM/12.md"
+    },
+    {
+      "id": "todo-storage-lab",
+      "title": "실습: 새로고침해도 남는 할 일 목록 만들기",
+      "description": "이전 실습의 할 일 목록에 localStorage를 결합하여, 화면의 할 일을 배열과 객체로 정리해 JSON으로 저장하고, 페이지가 열릴 때 저장된 목록을 불러와 다시 그리며, 개발자 도구에서 저장된 데이터를 직접 확인하고 수정해 보는 실습을 진행합니다.",
+      "type": "lab",
+      "tags": ["DOM", "localStorage", "JSON", "To-Do", "LAB"],
+      "path": "../content/web-fundamentals/DOM/13.md"
     }
   ],
   "admin": [
