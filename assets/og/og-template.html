@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1296">
+    <meta name="robots" content="noindex">
+    <title>OG Image Template - JFB</title>
+
+    <!--
+        =========================================
+        JFB 오픈그래프(OG) 이미지 템플릿 (1200 x 630)
+        =========================================
+        * 파라미터 없이 열면 모든 페이지의 OG 카드를 한 화면에서 미리 봅니다.
+        * ?page=home 처럼 열면 해당 카드 하나만 (0, 0) 위치에 1200x630으로 렌더링됩니다.
+          - 사용 가능한 값: home, docs, path, satellite, search, lab, 404
+
+        [PNG로 내보내기]
+        1) 브라우저: ?page=<값> 으로 연 뒤 DevTools > 요소에서 .og 선택 > 우클릭 > "Capture node screenshot"
+        2) 헤드리스 Edge (PowerShell, 프로젝트 루트에서 실행):
+           & "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=5000 --screenshot="$PWD\assets\og\home.png" "file:///$($PWD -replace '\\','/')/assets/og/og-template.html?page=home"
+    -->
+
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=block" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. 테마 변수 (common.css와 동일한 값)
+           ========================================= */
+        :root {
+            --bg-color: #0c0d0f;
+            --surface-color: #13151a;
+            --text-heading: #f8fafc;
+            --text-primary: #cbd5e1;
+            --text-muted: #94a3b8;     /* 썸네일 크기에서도 읽히도록 secondary보다 한 단계 밝은 회색 */
+            --text-secondary: #64748b;
+            --accent-color: #ff6b00;
+            --border-color: #22252e;
+
+            --og-w: 1200px;
+            --og-h: 630px;
+            --og-pad-x: 72px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-variant-ligatures: none; }
+
+        body {
+            background-color: #050607;
+            color: var(--text-primary);
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            padding: 48px;
+        }
+
+        /* =========================================
+           2. 미리보기 갤러리 (파라미터 없이 열었을 때)
+           ========================================= */
+        .gallery-item { margin-bottom: 56px; }
+
+        .gallery-label {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .gallery-label strong { color: var(--text-heading); font-weight: 600; }
+        .gallery-label a { color: var(--accent-color); text-decoration: none; }
+        .gallery-label a:hover { text-decoration: underline; }
+
+        /* 캡처 모드 (?page=...) : 카드 하나만 여백 없이 표시 */
+        body.single { padding: 0; background-color: var(--bg-color); overflow: hidden; }
+        body.single .gallery-item { display: none; margin: 0; }
+        body.single .gallery-item.active { display: block; }
+        body.single .gallery-label { display: none; }
+
+        /* =========================================
+           3. OG 카드 공통 레이아웃
+           ========================================= */
+        .og {
+            position: relative;
+            width: var(--og-w);
+            height: var(--og-h);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 0 var(--og-pad-x);
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 88% 12%, rgba(255, 107, 0, 0.10), transparent 42%),
+                radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.55) 100%),
+                linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: auto, auto, 40px 40px, 40px 40px;
+            background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+        }
+
+        /* 상단 진행 바 (사이트의 .progress-bar 모티프) */
+        .og::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: var(--progress, 100%);
+            height: 4px;
+            background-color: var(--accent-color);
+            box-shadow: 0 0 14px rgba(255, 107, 0, 0.55);
+        }
+
+        /* 우측 장식 기호 (사이트의 .extension-card::after 모티프) */
+        .og-glyph {
+            position: absolute;
+            right: 48px;
+            top: 50%;
+            transform: translateY(-58%);
+            font-family: 'Fira Code', monospace;
+            font-size: var(--glyph-size, 260px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -14px;
+            white-space: nowrap;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.07);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* 상단 바 : 로고 + 경로 */
+        .og-top {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 112px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .og-logo {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--text-heading);
+        }
+        .og-logo span { color: var(--accent-color); }
+
+        .og-path {
+            font-size: 20px;
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            background-color: rgba(19, 21, 26, 0.8);
+        }
+        .og-path b { color: var(--text-primary); font-weight: 500; }
+
+        /* 본문 */
+        .og-main {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-bottom: 12px;
+        }
+
+        .og-meta {
+            font-family: 'Fira Code', monospace;
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+        }
+        .og-meta i { font-style: normal; opacity: 0.55; }
+
+        .og-title {
+            margin: 14px 0 26px;
+            font-family: 'Fira Code', monospace;
+            font-size: 92px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -3px;
+            color: var(--text-heading);
+            white-space: nowrap;
+        }
+        .og-title span { color: var(--accent-color); }
+
+        /* 줄바꿈은 <br>로 직접 지정합니다. (우측 장식 기호와 겹치지 않도록 한 줄 640px 이내 권장) */
+        .og-desc {
+            max-width: 760px;
+            font-size: 29px;
+            font-weight: 500;
+            line-height: 1.55;
+            letter-spacing: -0.4px;
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+        .og-desc em { font-style: normal; color: var(--text-heading); }
+
+        /* 하단 바 : 주소 + 보조 정보 */
+        .og-bottom {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 96px;
+            border-top: 1px solid var(--border-color);
+            font-family: 'Fira Code', monospace;
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+        .og-bottom .prompt { color: var(--accent-color); margin-right: 10px; }
+        .og-bottom .url { color: var(--text-primary); }
+        .og-bottom .brand { letter-spacing: 0.5px; }
+
+        /* =========================================
+           4. 메인(home) 카드 : 히어로 섹션 재현
+           ========================================= */
+        .og--home .og-main {
+            align-items: center;
+            text-align: center;
+            padding-top: 28px;
+        }
+
+        .og-ascii {
+            font-family: 'Fira Code', monospace;
+            font-size: 21px;
+            font-weight: 500;
+            line-height: 1.12;
+            white-space: pre;
+            color: var(--accent-color);
+            filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.45));
+            margin-bottom: 34px;
+        }
+
+        .og--home .og-title {
+            margin: 0 0 22px;
+            font-size: 64px;
+            letter-spacing: -2px;
+        }
+
+        .og--home .og-desc {
+            max-width: none;
+            font-size: 26px;
+            line-height: 1.6;
+        }
+
+        .og-btn {
+            font-size: 18px;
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            background-color: var(--surface-color);
+        }
+        .og-btn span { color: var(--accent-color); }
+
+        /* =========================================
+           5. 404 카드 : 경고 톤
+           ========================================= */
+        .og--error .og-title { color: var(--accent-color); }
+        .og--error .og-glyph { -webkit-text-stroke-color: rgba(255, 107, 0, 0.10); }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         home : index.html
+         ========================================= -->
+    <section class="gallery-item" data-page="home">
+        <div class="gallery-label"><strong>home</strong> index.html <a href="?page=home">?page=home</a></div>
+        <div class="og og--home">
+            <main class="og-main">
+                <pre class="og-ascii">
+     ::::::::::: :::::::::: ::::::::: 
+        :+:     :+:        :+:    :+: 
+       +:+     +:+        +:+    +:+  
+      +#+     :#::+::#   +#++:++#+    
+     +#+     +#+        +#+    +#+    
+#+# #+#     #+#        #+#    #+#     
+#####      ###        #########       
+                </pre>
+                <h1 class="og-title">JavaScript for Beginners</h1>
+                <p class="og-desc">
+                    복잡한 논리 속에서 가장 단순한 시작을 찾아서.<br>
+                    자바스크립트의 우주를 항해하는 <em>입문자를 위한 가이드.</em>
+                </p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="og-btn"><span>&gt;</span> START_TUTORIAL<span>_</span></div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =========================================
+         docs : docs/index.html
+         ========================================= -->
+    <section class="gallery-item" data-page="docs">
+        <div class="gallery-label"><strong>docs</strong> docs/index.html <a href="?page=docs">?page=docs</a></div>
+        <div class="og" style="--progress: 64%;">
+            <div class="og-glyph" aria-hidden="true">//</div>
+            <header class="og-top">
+                <div class="og-logo">JFB<span>_</span></div>
+                <div class="og-path">~/<b>docs</b></div>
+            </header>
+            <main class="og-main">
+                <div class="og-meta"><i>[</i> DOCUMENT <i>]</i></div>
+                <h1 class="og-title">READ_DOCS<span>_</span></h1>
+                <p class="og-desc">개념 설명부터 예제 코드까지, 한 단계씩 따라 읽으며<br><em>익히는 자바스크립트 학습 문서.</em></p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="brand">JavaScript for Beginners</div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =========================================
+         path : path/index.html
+         ========================================= -->
+    <section class="gallery-item" data-page="path">
+        <div class="gallery-label"><strong>path</strong> path/index.html <a href="?page=path">?page=path</a></div>
+        <div class="og" style="--progress: 28%;">
+            <div class="og-glyph" aria-hidden="true">[ ]</div>
+            <header class="og-top">
+                <div class="og-logo">JFB<span>_</span></div>
+                <div class="og-path">~/<b>path</b></div>
+            </header>
+            <main class="og-main">
+                <div class="og-meta"><i>[</i> CHAPTER_PREVIEW <i>]</i></div>
+                <h1 class="og-title">CHAPTERS<span>_</span></h1>
+                <p class="og-desc">챕터별 학습 내용과 모듈 구성을 한눈에 살펴보고,<br><em>원하는 지점에서 바로 시작합니다.</em></p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="brand">JavaScript for Beginners</div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =========================================
+         satellite : satellite/index.html
+         ========================================= -->
+    <section class="gallery-item" data-page="satellite">
+        <div class="gallery-label"><strong>satellite</strong> satellite/index.html <a href="?page=satellite">?page=satellite</a></div>
+        <div class="og" style="--progress: 100%;">
+            <div class="og-glyph" aria-hidden="true">{ }</div>
+            <header class="og-top">
+                <div class="og-logo">JFB<span>_</span></div>
+                <div class="og-path">~/<b>satellite</b></div>
+            </header>
+            <main class="og-main">
+                <div class="og-meta"><i>[</i> EXTRA_MODULES <i>]</i></div>
+                <h1 class="og-title">SATELLITE<span>_</span></h1>
+                <p class="og-desc">정규 커리큘럼 밖으로 확장되는 기술 문서 모음.<br><em>프레임워크, 마크다운, 유틸리티까지 연결됩니다.</em></p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="brand">JavaScript for Beginners</div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =========================================
+         search : search/index.html
+         ========================================= -->
+    <section class="gallery-item" data-page="search">
+        <div class="gallery-label"><strong>search</strong> search/index.html <a href="?page=search">?page=search</a></div>
+        <div class="og" style="--progress: 46%; --glyph-size: 190px;">
+            <div class="og-glyph" aria-hidden="true">/.*/</div>
+            <header class="og-top">
+                <div class="og-logo">JFB<span>_</span></div>
+                <div class="og-path">~/<b>search</b>?q=</div>
+            </header>
+            <main class="og-main">
+                <div class="og-meta"><i>[</i> QUERY_ENGINE <i>]</i></div>
+                <h1 class="og-title">SEARCH_DOCS<span>_</span></h1>
+                <p class="og-desc">제목, 설명, <em>#태그</em>로 필요한 문서를 바로 찾아냅니다.</p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="brand">JavaScript for Beginners</div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =========================================
+         lab : lab/index.html
+         ========================================= -->
+    <section class="gallery-item" data-page="lab">
+        <div class="gallery-label"><strong>lab</strong> lab/index.html <a href="?page=lab">?page=lab</a></div>
+        <div class="og" style="--progress: 82%;">
+            <div class="og-glyph" aria-hidden="true">&gt;_</div>
+            <header class="og-top">
+                <div class="og-logo">JFB<span>_</span></div>
+                <div class="og-path">~/<b>lab</b></div>
+            </header>
+            <main class="og-main">
+                <div class="og-meta"><i>[</i> SYSTEM_READY <i>]</i></div>
+                <h1 class="og-title">LAB_SESSION<span>_</span></h1>
+                <p class="og-desc">제한 시간 45분 동안 미션을 하나씩 해결하며,<br><em>배운 개념을 직접 코드로 점검합니다.</em></p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="brand">⏱ 45:00 &nbsp;|&nbsp; INITIALIZE_WORKSPACE</div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- =========================================
+         404 : 404.html
+         ========================================= -->
+    <section class="gallery-item" data-page="404">
+        <div class="gallery-label"><strong>404</strong> 404.html <a href="?page=404">?page=404</a></div>
+        <div class="og og--error" style="--progress: 12%;">
+            <div class="og-glyph" aria-hidden="true">404</div>
+            <header class="og-top">
+                <div class="og-logo">JFB<span>_</span></div>
+                <div class="og-path">~/<b>404</b></div>
+            </header>
+            <main class="og-main">
+                <div class="og-meta"><i>[</i> SYS_ERROR <i>]</i></div>
+                <h1 class="og-title">PAGE_NOT_FOUND<span>_</span></h1>
+                <p class="og-desc">존재하지 않는 주소를 요청했거나 잘못된 접근입니다. <em>입력하신 경로를 다시 확인해 주세요.</em></p>
+            </main>
+            <footer class="og-bottom">
+                <div><span class="prompt">&gt;</span><span class="url">yeonggyu1110.github.io/JS-for-Beginners</span></div>
+                <div class="brand">&gt; RETURN_TO_HOME_</div>
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        // ?page=<값> 으로 열면 해당 카드만 남기고 캡처용 화면으로 전환합니다.
+        const page = new URLSearchParams(location.search).get('page');
+        const target = page && document.querySelector(`.gallery-item[data-page="${CSS.escape(page)}"]`);
+
+        if (target) {
+            document.body.classList.add('single');
+            target.classList.add('active');
+            document.title = `OG - ${page} - JFB`;
+        }
+    </script>
+</body>
+</html>
