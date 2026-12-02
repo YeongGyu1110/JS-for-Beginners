@@ -235,6 +235,22 @@
       "type": "doc",
       "tags": ["DOM", "style", "classList", "toggle", "다크_모드"],
       "path": "../content/web-fundamentals/DOM/05.md"
+    },
+    {
+      "id": "dom-traversal",
+      "title": "DOM 탐색 (DOM 조작 1부)",
+      "description": "줄바꿈과 공백으로 생기는 텍스트 노드와 요소 노드의 차이를 이해하고, parentElement, children, 형제 탐색 속성으로 DOM 트리의 가족 관계를 따라 이동하는 방법과 가장 가까운 조상을 찾는 closest 메서드를 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "traversal", "children", "closest", "노드"],
+      "path": "../content/web-fundamentals/DOM/06-1.md"
+    },
+    {
+      "id": "dom-create-remove",
+      "title": "요소 생성과 삭제 (DOM 조작 2부)",
+      "description": "createElement로 새 요소를 만들어 append, prepend, before, after로 원하는 위치에 넣는 방법과 insertAdjacentHTML의 활용 및 주의점을 익히고, remove, replaceWith, cloneNode로 요소를 삭제·교체·복제하는 방법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "createElement", "append", "remove", "cloneNode"],
+      "path": "../content/web-fundamentals/DOM/06-2.md"
     }
   ],
   "admin": [
