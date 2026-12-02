@@ -219,6 +219,14 @@
       "type": "doc",
       "tags": ["DOM", "querySelector", "selector", "선택자", "NodeList", "forEach"],
       "path": "../content/web-fundamentals/DOM/03.md"
+    },
+    {
+      "id": "dom-content-attributes",
+      "title": "요소의 내용과 속성 바꾸기",
+      "description": "요소의 글자를 다루는 textContent와 HTML을 해석하는 innerHTML의 차이 및 XSS 보안 위험을 이해하고, 입력값을 다루는 value, HTML 속성을 다루는 getAttribute·setAttribute와 점 표기법, 그리고 data-* 속성과 dataset의 활용법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "textContent", "innerHTML", "attribute", "dataset", "XSS"],
+      "path": "../content/web-fundamentals/DOM/04.md"
     }
   ],
   "admin": [
