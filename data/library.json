@@ -227,6 +227,14 @@
       "type": "doc",
       "tags": ["DOM", "textContent", "innerHTML", "attribute", "dataset", "XSS"],
       "path": "../content/web-fundamentals/DOM/04.md"
+    },
+    {
+      "id": "dom-style-class",
+      "title": "스타일과 클래스 제어하기",
+      "description": "style 속성으로 인라인 스타일을 직접 바꾸는 방법과 카멜 케이스 속성 이름 규칙, 최종 스타일을 읽는 getComputedStyle을 알아보고, 디자인과 동작을 분리하기 위해 classList의 add, remove, toggle, contains로 클래스를 제어하는 방법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "style", "classList", "toggle", "다크_모드"],
+      "path": "../content/web-fundamentals/DOM/05.md"
     }
   ],
   "admin": [
