@@ -299,6 +299,14 @@
       "type": "doc",
       "tags": ["Browser_API", "setTimeout", "setInterval", "비동기", "디바운스"],
       "path": "../content/web-fundamentals/DOM/11.md"
+    },
+    {
+      "id": "web-storage",
+      "title": "웹 스토리지 (localStorage와 sessionStorage)",
+      "description": "브라우저에 데이터를 저장하는 웹 스토리지의 이름-값 저장 방식과 setItem, getItem 등의 메서드, localStorage와 sessionStorage의 차이를 이해하고, 객체와 배열을 저장하기 위한 JSON.stringify·JSON.parse 변환, 개발자 도구로 데이터를 확인하는 방법과 보안상 주의점을 학습합니다.",
+      "type": "doc",
+      "tags": ["Browser_API", "localStorage", "sessionStorage", "JSON", "웹_스토리지"],
+      "path": "../content/web-fundamentals/DOM/12.md"
     }
   ],
   "admin": [
