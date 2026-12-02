@@ -491,7 +491,7 @@
                     // 확장 라이브러리 데이터 (library.json)
                     chapterPosts = posts.filter(p => p.category === currentPost.category);
                     sideTitle = currentPost.category.toUpperCase() + '<span aria-hidden="true">_</span>';
-                    sideLink = `../satellite/?category=${currentPost.category}`;
+                    sideLink = `../satellite/?category=${encodeURIComponent(currentPost.category)}`;
                 }
                 
                 document.getElementById('side-chapter-title').innerHTML = sideTitle; // textContent -> innerHTML 로 변경

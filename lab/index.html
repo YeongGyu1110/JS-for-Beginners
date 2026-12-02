@@ -522,7 +522,7 @@
                 } else if (currentPost.category) {
                     chapterPosts = posts.filter(p => p.category === currentPost.category);
                     sideTitle = currentPost.category.toUpperCase() + '<span aria-hidden="true">_</span>';
-                    sideLink = `../satellite/?category=${currentPost.category}`;
+                    sideLink = `../satellite/?category=${encodeURIComponent(currentPost.category)}`;
                     }
 
                     document.getElementById('side-chapter-title').innerHTML = sideTitle; // textContent -> innerHTML로 변경

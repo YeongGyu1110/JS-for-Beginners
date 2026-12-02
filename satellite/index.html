@@ -395,7 +395,7 @@
                 const label = formatCategoryName(category);
                 return `
                     <li>
-                        <a href="./?category=${category}" class="category-link ${isActive}" ${ariaCurrent}>
+                        <a href="./?category=${encodeURIComponent(category)}" class="category-link ${isActive}" ${ariaCurrent}>
                             ${label}
                         </a>
                     </li>
@@ -456,7 +456,7 @@
             
             if (!currentCategory || !uniqueCategories.includes(currentCategory)) {
                 currentCategory = uniqueCategories.length > 0 ? uniqueCategories[0] : 'javascript-fundamentals';
-                window.history.replaceState({}, '', `?category=${currentCategory}`);
+                window.history.replaceState({}, '', `?category=${encodeURIComponent(currentCategory)}`);
             }
 
             renderSidebar(uniqueCategories, currentCategory);
