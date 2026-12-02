@@ -195,6 +195,24 @@
       "path": "../content/web-fundamentals/CSS/11.md"
     }
   ],
+  "web-fundamentals: DOM & Browser API": [
+    {
+      "id": "dom-intro",
+      "title": "브라우저 속 자바스크립트와 DOM",
+      "description": "브라우저에서 실행되는 자바스크립트와 Node.js 환경의 차이를 이해하고, script 태그의 연결 방법과 defer 속성, 웹 페이지를 객체로 표현한 DOM 트리의 구조, 그리고 모든 조작의 출발점인 window와 document 객체를 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "script", "defer", "window", "document"],
+      "path": "../content/web-fundamentals/DOM/01.md"
+    },
+    {
+      "id": "dom-setup-lab",
+      "title": "실습: HTML에 자바스크립트 연결하고 DOM 들여다보기",
+      "description": "HTML 파일에 외부 자바스크립트 파일을 연결하고, 개발자 도구의 Elements·Console 탭으로 DOM 트리를 직접 살펴보며 조작해 본 뒤, 스크립트 위치 때문에 발생하는 null 에러를 defer 속성으로 해결하는 실습을 진행합니다.",
+      "type": "lab",
+      "tags": ["DOM", "script", "defer", "개발자도구", "LAB"],
+      "path": "../content/web-fundamentals/DOM/02.md"
+    }
+  ],
   "admin": [
     {
       "id": "test-style", 
