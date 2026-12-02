@@ -283,6 +283,14 @@
       "type": "lab",
       "tags": ["DOM", "To-Do", "이벤트_위임", "createElement", "LAB"],
       "path": "../content/web-fundamentals/DOM/09.md"
+    },
+    {
+      "id": "bom-window",
+      "title": "브라우저 객체 모델 (BOM)",
+      "description": "DOM과 BOM의 차이를 이해하고, 대화상자 메서드의 특징, 주소 정보를 읽고 페이지를 이동시키는 location, 방문 기록을 다루는 history, 사용자 환경 정보를 담은 navigator, 그리고 창 크기와 스크롤을 다루는 resize·scroll 이벤트의 활용법을 학습합니다.",
+      "type": "doc",
+      "tags": ["Browser_API", "BOM", "window", "location", "history", "scroll"],
+      "path": "../content/web-fundamentals/DOM/10.md"
     }
   ],
   "admin": [
