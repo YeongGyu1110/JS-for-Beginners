@@ -251,6 +251,22 @@
       "type": "doc",
       "tags": ["DOM", "createElement", "append", "remove", "cloneNode"],
       "path": "../content/web-fundamentals/DOM/06-2.md"
+    },
+    {
+      "id": "dom-events-basics",
+      "title": "이벤트 기초 (이벤트 1부)",
+      "description": "이벤트 기반 프로그래밍의 개념과 addEventListener로 이벤트 리스너를 등록하는 방법, 함수를 호출하지 않고 전달해야 하는 이유를 이해하고, 자주 쓰는 이벤트의 종류와 이벤트 객체(target, key), removeEventListener의 사용법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "event", "이벤트", "addEventListener", "콜백"],
+      "path": "../content/web-fundamentals/DOM/07-1.md"
+    },
+    {
+      "id": "dom-event-flow",
+      "title": "이벤트 흐름과 위임 (이벤트 2부)",
+      "description": "이벤트가 부모 요소로 전달되는 버블링의 원리와 target, currentTarget의 차이를 이해하고, stopPropagation과 preventDefault로 이벤트 흐름과 기본 동작을 제어하는 방법, 그리고 부모 요소 하나로 자식들의 이벤트를 처리하는 이벤트 위임 기법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "event", "이벤트", "버블링", "이벤트_위임", "preventDefault"],
+      "path": "../content/web-fundamentals/DOM/07-2.md"
     }
   ],
   "admin": [
