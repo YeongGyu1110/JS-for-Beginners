@@ -211,6 +211,14 @@
       "type": "lab",
       "tags": ["DOM", "script", "defer", "개발자도구", "LAB"],
       "path": "../content/web-fundamentals/DOM/02.md"
+    },
+    {
+      "id": "dom-select-elements",
+      "title": "요소 선택하기 (Selecting Elements)",
+      "description": "id로 요소를 찾는 getElementById와 CSS 선택자를 그대로 활용하는 querySelector, querySelectorAll의 차이를 이해하고, NodeList에 담긴 여러 요소를 for문과 forEach로 다루는 방법, 범위를 좁혀 찾는 방법, 그리고 요소를 찾지 못했을 때의 null 처리를 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "querySelector", "selector", "선택자", "NodeList", "forEach"],
+      "path": "../content/web-fundamentals/DOM/03.md"
     }
   ],
   "admin": [
