@@ -195,6 +195,128 @@
       "path": "../content/web-fundamentals/CSS/11.md"
     }
   ],
+  "web-fundamentals: DOM & Browser API": [
+    {
+      "id": "dom-intro",
+      "title": "브라우저 속 자바스크립트와 DOM",
+      "description": "브라우저에서 실행되는 자바스크립트와 Node.js 환경의 차이를 이해하고, script 태그의 연결 방법과 defer 속성, 웹 페이지를 객체로 표현한 DOM 트리의 구조, 그리고 모든 조작의 출발점인 window와 document 객체를 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "script", "defer", "window", "document"],
+      "path": "../content/web-fundamentals/DOM/01.md"
+    },
+    {
+      "id": "dom-setup-lab",
+      "title": "실습: HTML에 자바스크립트 연결하고 DOM 들여다보기",
+      "description": "HTML 파일에 외부 자바스크립트 파일을 연결하고, 개발자 도구의 Elements·Console 탭으로 DOM 트리를 직접 살펴보며 조작해 본 뒤, 스크립트 위치 때문에 발생하는 null 에러를 defer 속성으로 해결하는 실습을 진행합니다.",
+      "type": "lab",
+      "tags": ["DOM", "script", "defer", "개발자도구", "LAB"],
+      "path": "../content/web-fundamentals/DOM/02.md"
+    },
+    {
+      "id": "dom-select-elements",
+      "title": "요소 선택하기 (Selecting Elements)",
+      "description": "id로 요소를 찾는 getElementById와 CSS 선택자를 그대로 활용하는 querySelector, querySelectorAll의 차이를 이해하고, NodeList에 담긴 여러 요소를 for문과 forEach로 다루는 방법, 범위를 좁혀 찾는 방법, 그리고 요소를 찾지 못했을 때의 null 처리를 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "querySelector", "selector", "선택자", "NodeList", "forEach"],
+      "path": "../content/web-fundamentals/DOM/03.md"
+    },
+    {
+      "id": "dom-content-attributes",
+      "title": "요소의 내용과 속성 바꾸기",
+      "description": "요소의 글자를 다루는 textContent와 HTML을 해석하는 innerHTML의 차이 및 XSS 보안 위험을 이해하고, 입력값을 다루는 value, HTML 속성을 다루는 getAttribute·setAttribute와 점 표기법, 그리고 data-* 속성과 dataset의 활용법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "textContent", "innerHTML", "attribute", "dataset", "XSS"],
+      "path": "../content/web-fundamentals/DOM/04.md"
+    },
+    {
+      "id": "dom-style-class",
+      "title": "스타일과 클래스 제어하기",
+      "description": "style 속성으로 인라인 스타일을 직접 바꾸는 방법과 카멜 케이스 속성 이름 규칙, 최종 스타일을 읽는 getComputedStyle을 알아보고, 디자인과 동작을 분리하기 위해 classList의 add, remove, toggle, contains로 클래스를 제어하는 방법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "style", "classList", "toggle", "다크_모드"],
+      "path": "../content/web-fundamentals/DOM/05.md"
+    },
+    {
+      "id": "dom-traversal",
+      "title": "DOM 탐색 (DOM 조작 1부)",
+      "description": "줄바꿈과 공백으로 생기는 텍스트 노드와 요소 노드의 차이를 이해하고, parentElement, children, 형제 탐색 속성으로 DOM 트리의 가족 관계를 따라 이동하는 방법과 가장 가까운 조상을 찾는 closest 메서드를 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "traversal", "children", "closest", "노드"],
+      "path": "../content/web-fundamentals/DOM/06-1.md"
+    },
+    {
+      "id": "dom-create-remove",
+      "title": "요소 생성과 삭제 (DOM 조작 2부)",
+      "description": "createElement로 새 요소를 만들어 append, prepend, before, after로 원하는 위치에 넣는 방법과 insertAdjacentHTML의 활용 및 주의점을 익히고, remove, replaceWith, cloneNode로 요소를 삭제·교체·복제하는 방법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "createElement", "append", "remove", "cloneNode"],
+      "path": "../content/web-fundamentals/DOM/06-2.md"
+    },
+    {
+      "id": "dom-events-basics",
+      "title": "이벤트 기초 (이벤트 1부)",
+      "description": "이벤트 기반 프로그래밍의 개념과 addEventListener로 이벤트 리스너를 등록하는 방법, 함수를 호출하지 않고 전달해야 하는 이유를 이해하고, 자주 쓰는 이벤트의 종류와 이벤트 객체(target, key), removeEventListener의 사용법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "event", "이벤트", "addEventListener", "콜백"],
+      "path": "../content/web-fundamentals/DOM/07-1.md"
+    },
+    {
+      "id": "dom-event-flow",
+      "title": "이벤트 흐름과 위임 (이벤트 2부)",
+      "description": "이벤트가 부모 요소로 전달되는 버블링의 원리와 target, currentTarget의 차이를 이해하고, stopPropagation과 preventDefault로 이벤트 흐름과 기본 동작을 제어하는 방법, 그리고 부모 요소 하나로 자식들의 이벤트를 처리하는 이벤트 위임 기법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "event", "이벤트", "버블링", "이벤트_위임", "preventDefault"],
+      "path": "../content/web-fundamentals/DOM/07-2.md"
+    },
+    {
+      "id": "dom-form-handling",
+      "title": "폼과 사용자 입력 다루기",
+      "description": "submit 이벤트와 preventDefault로 폼 제출을 가로채는 방법, 텍스트·체크박스·라디오·셀렉트 등 입력 요소별로 값을 읽는 방법과 form.elements의 활용을 익히고, input·change 이벤트를 이용한 실시간 반응과 입력값 검증 및 에러 메시지 표시 방법을 학습합니다.",
+      "type": "doc",
+      "tags": ["DOM", "form", "submit", "입력값_검증", "event"],
+      "path": "../content/web-fundamentals/DOM/08.md"
+    },
+    {
+      "id": "todo-list-lab",
+      "title": "실습: 할 일 목록(To-Do List) 만들기",
+      "description": "요소 선택, createElement를 이용한 요소 생성 함수, submit 이벤트 처리, 이벤트 위임과 closest, classList.toggle을 조합하여 할 일을 추가하고 완료 표시·삭제하며 남은 개수를 보여주는 할 일 목록 웹 애플리케이션을 직접 구현합니다.",
+      "type": "lab",
+      "tags": ["DOM", "To-Do", "이벤트_위임", "createElement", "LAB"],
+      "path": "../content/web-fundamentals/DOM/09.md"
+    },
+    {
+      "id": "bom-window",
+      "title": "브라우저 객체 모델 (BOM)",
+      "description": "DOM과 BOM의 차이를 이해하고, 대화상자 메서드의 특징, 주소 정보를 읽고 페이지를 이동시키는 location, 방문 기록을 다루는 history, 사용자 환경 정보를 담은 navigator, 그리고 창 크기와 스크롤을 다루는 resize·scroll 이벤트의 활용법을 학습합니다.",
+      "type": "doc",
+      "tags": ["Browser_API", "BOM", "window", "location", "history", "scroll"],
+      "path": "../content/web-fundamentals/DOM/10.md"
+    },
+    {
+      "id": "timers",
+      "title": "타이머 (setTimeout과 setInterval)",
+      "description": "일정 시간 뒤에 실행하는 setTimeout과 반복 실행하는 setInterval, 타이머 ID를 이용한 취소 방법을 익히고, 타이머로 동기와 비동기의 차이를 맛본 뒤, 자동으로 사라지는 토스트 메시지와 입력이 멈췄을 때만 실행하는 디바운스 기법을 구현합니다.",
+      "type": "doc",
+      "tags": ["Browser_API", "setTimeout", "setInterval", "비동기", "디바운스"],
+      "path": "../content/web-fundamentals/DOM/11.md"
+    },
+    {
+      "id": "web-storage",
+      "title": "웹 스토리지 (localStorage와 sessionStorage)",
+      "description": "브라우저에 데이터를 저장하는 웹 스토리지의 이름-값 저장 방식과 setItem, getItem 등의 메서드, localStorage와 sessionStorage의 차이를 이해하고, 객체와 배열을 저장하기 위한 JSON.stringify·JSON.parse 변환, 개발자 도구로 데이터를 확인하는 방법과 보안상 주의점을 학습합니다.",
+      "type": "doc",
+      "tags": ["Browser_API", "localStorage", "sessionStorage", "JSON", "웹_스토리지"],
+      "path": "../content/web-fundamentals/DOM/12.md"
+    },
+    {
+      "id": "todo-storage-lab",
+      "title": "실습: 새로고침해도 남는 할 일 목록 만들기",
+      "description": "이전 실습의 할 일 목록에 localStorage를 결합하여, 화면의 할 일을 배열과 객체로 정리해 JSON으로 저장하고, 페이지가 열릴 때 저장된 목록을 불러와 다시 그리며, 개발자 도구에서 저장된 데이터를 직접 확인하고 수정해 보는 실습을 진행합니다.",
+      "type": "lab",
+      "tags": ["DOM", "localStorage", "JSON", "To-Do", "LAB"],
+      "path": "../content/web-fundamentals/DOM/13.md"
+    }
+  ],
   "admin": [
     {
       "id": "test-style", 
